@@ -1,0 +1,41 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Spherical.normalized",
+    "Spherical.gegenbauer_psd",
+    "Spherical.delsarte",
+    "Spherical.bv_positive",
+    "Spherical.bv_bound",
+    "Spherical.tau4",
+    "Spherical.tau5",
+    "Spherical.tau6",
+    "Spherical.tau7",
+    "Spherical.tau8",
+    "Spherical.tau9",
+    "Spherical.tau10",
+    "Spherical.tau11",
+    "Spherical.tau12",
+    "Spherical.tau13",
+    "Spherical.tau14",
+    "Spherical.tau15",
+    "Spherical.tau16",
+    "Spherical.tau17",
+    "Spherical.tau18",
+    "Spherical.tau19",
+    "Spherical.tau20",
+    "Spherical.tau21",
+    "Spherical.tau22",
+    "Spherical.tau23",
+    "Spherical.tau24",
+    "Spherical.angle6",
+    "Spherical.angle7",
+    "Spherical.angle22",
+    "Spherical.angle23"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Formal Lean 4 Gegenbauer Positivity, Delsarte & Bachoc-Vallentin 3-Point Bounds, and Sharp Kissing Numbers tau_8 <= 240 and tau_24 <= 196,560"
+  description: >-
+    Self-contained Lean 4 (v4.36.0) formalization of normalized Gegenbauer polynomial positive
+    definiteness for all dimensions d >= 2 and all degrees (Spherical.normalized,
+    Spherical.gegenbauer_psd), Delsarte's general spherical code upper bound (Spherical.delsarte),
+    Bachoc-Vallentin 3-point projected block positivity and rank-one SDP bound
+    (Spherical.bv_positive, Spherical.bv_bound), and 25 exact rational certificates proving
+    kissing-number upper bounds across dimensions d = 4..24 — including the exact sharp bounds
+    tau_8 <= 240 (E_8 lattice) and tau_24 <= 196,560 (Leech lattice) — plus four sharp spherical
+    code upper bounds (27 in d=6, 56 in d=7, 275 in d=22, 4,600 in d=23).
+  authors:
+    - "Romain Kocupyr"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Romain Kocupyr"
+
+classification:
+  arxiv: ["math.MG", "math.CO"]
+  msc2020: ["52C17", "33C45"]
+
+sources:
+  - title: "Spherical codes and designs"
+    authors: ["Philippe Delsarte", "Jean-Marie Goethals", "Johan J. Seidel"]
+    type: "article"
+    relationship: "formalizes"
+    identifier: "https://doi.org/10.1007/BF03187604"
+  - title: "On bounds for packings in n-dimensional Euclidean space (tau_8 = 240, tau_24 = 196,560)"
+    authors: ["Andrew M. Odlyzko", "Neil J. A. Sloane"]
+    type: "article"
+    relationship: "formalizes"
+    identifier: "https://doi.org/10.1016/0097-3165(79)90070-0"
+  - title: "New upper bounds for kissing numbers from semidefinite programming"
+    authors: ["Christine Bachoc", "Frank Vallentin"]
+    type: "article"
+    relationship: "formalizes"
+    identifier: "arXiv:math/0608426"
+  - title: "Formal Lean 4 Spherical Code & Kissing Number Upper Bounds (accompanying note paper/PAPER_NOTE.pdf)"
+    authors: ["Romain Kocupyr"]
+    type: "paper"
+    relationship: "formalizes"
+    identifier: "https://github.com/RoaminS/spherical-kissing-lean4/blob/main/paper/PAPER_NOTE.pdf"
+    license: "Apache-2.0"
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Antigravity + formal-ag-forge + lean-colab-mcp"
+      models:
+        - "Gemini"
+        - "Codex (GPT-6.3 Astra)"
+  tool_setup: >-
+    Exact GMP rational polynomial optimization, independent Python certificate/mutation
+    verification, Lean 4 v4.36.0 / Mathlib fc4f59e5 formalization, and inter-family adversarial
+    auditing directed by Romain Kocupyr using Antigravity (Gemini) and Codex (GPT-6.3 Astra).
+
+review:
+  status: "self-assessed"
+
+scope:
+  summary: >-
+    Certifies 30 comparator declarations in Lean 4 v4.36.0 (Challenge.lean / Solution.lean):
+    5 general theorems (Spherical.normalized, Spherical.gegenbauer_psd, Spherical.delsarte,
+    Spherical.bv_positive, Spherical.bv_bound), 21 kissing-number upper bounds tau_4..tau_24
+    (matching the sharp optima tau_8 <= 240 and tau_24 <= 196,560; the other 19 two-point
+    Delsarte bounds are weaker than the best known three-point SDP records in Henry Cohn's
+    table), and 4 sharp spherical code bounds (27, 56, 275, 4,600). No strict improvement over
+    Henry Cohn's kissing-number records and no lower-bound lattice constructions are claimed.
+    Zero sorry_count and empty axioms refer specifically to the checked proof modules
+    (Solution.lean, SphericalCodes.lean, SphericalCodes/*.lean); Challenge.lean intentionally
+    contains 30 deliberate sorry placeholders as the Palomar audit surface.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []

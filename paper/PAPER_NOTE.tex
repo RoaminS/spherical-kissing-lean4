@@ -1,0 +1,56 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\sloppy
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+
+\title[Formal Lean 4 Spherical Code Bounds and Sharp Kissing Numbers $\tau_8, \tau_{24}$]{Formal Lean 4 Gegenbauer Positivity, Bachoc--Vallentin 3-Point Bounds, and Sharp Kissing Numbers $\tau_8 \le 240$ and $\tau_{24} \le 196{,}560$}
+
+\author{Romain Kocupyr}
+\date{December 12, 2026}
+
+\begin{document}
+
+\begin{abstract}
+We present a self-contained Lean~4 formalization (Lean~\texttt{v4.36.0}, Mathlib~\texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}) of normalized Gegenbauer polynomial positive definiteness for every dimension $d \ge 2$ and every degree $k \ge 0$ (\texttt{Spherical.normalized}, \texttt{Spherical.gegenbauer\_psd}), Delsarte's general spherical code upper bound (\texttt{Spherical.delsarte}), Bachoc--Vallentin's three-point projected block positivity and rank-one semidefinite bound (\texttt{Spherical.bv\_positive}, \texttt{Spherical.bv\_bound}), and 25 exact rational polynomial certificates proving kissing-number upper bounds across dimensions $d = 4, \dots, 24$---notably the exact sharp Odlyzko--Sloane / Levenshtein upper bounds $\tau_8 \le 240$ and $\tau_{24} \le 196{,}560$---as well as four sharp spherical code upper bounds ($27$ in $d=6$, $56$ in $d=7$, $275$ in $d=22$, and $4{,}600$ in $d=23$). All 30 comparator declarations in \texttt{Solution.lean} verify with zero \texttt{sorry} and strictly standard axioms \texttt{\{propext, Classical.choice, Quot.sound\}}, outside the 30 deliberate challenge placeholders in \texttt{Challenge.lean}.
+\end{abstract}
+
+\maketitle
+
+\section{Gegenbauer Positivity, Delsarte, and Bachoc--Vallentin 3-Point Bounds}
+
+For every integer dimension $d \ge 2$ and every finite subset $C \subset S^{d-1} \subset \mathbb{R}^d$ with pairwise inner products $\langle x, y \rangle \le c$ for $x \ne y$, we formalize the normalized Gegenbauer polynomials $P_k^{(d)}(t)$ satisfying $P_k^{(d)}(1) = 1$ and Schoenberg positive definiteness:
+\[
+  \sum_{x, y \in C} P_k^{(d)}(\langle x, y \rangle) \;\ge\; 0 \qquad (\forall k \ge 0,\ d \ge 2).
+\]
+Consequently, any polynomial $f(t) = \sum_{k=0}^m f_k P_k^{(d)}(t)$ with $f_0 > 0$, $f_k \ge 0$ for all $k \ge 1$, and $f(t) \le 0$ for all $t \in [-1, c]$ enforces $|C| \le f(1) / f_0$ (\texttt{Spherical.delsarte}). We further formalize the Bachoc--Vallentin three-point projected kernel blocks on $S^{d-2}$ (\texttt{Spherical.bv\_positive}, \texttt{Spherical.bv\_bound}).
+
+\begin{theorem}[Sharp kissing-number and spherical-code bounds; \texttt{Spherical.tau8}, \texttt{Spherical.tau24}, \texttt{Spherical.angle*}]\label{thm:kissing}
+Every finite spherical code $C \subset S^{d-1}$ with pairwise inner products $\le 1/2$ satisfies $|C| \le 240$ for $d = 8$ and $|C| \le 196{,}560$ for $d = 24$ (plus explicit certified two-point bounds for every $d \in \{4,\dots,24\}$). Moreover, spherical codes satisfy $|C| \le 27$ ($d=6, c=1/4$), $|C| \le 56$ ($d=7, c=1/3$), $|C| \le 275$ ($d=22, c=1/6$), and $|C| \le 4{,}600$ ($d=23, c=1/3$).
+\end{theorem}
+
+No strict improvement over Henry Cohn's current kissing-number tables and no lower-bound lattice constructions are claimed; the formalization provides a reusable, kernel-checked foundation for spherical Delsarte and Bachoc--Vallentin bounds in Lean~4.
+
+\section{Reproducible Verification}
+
+The repository pins Lean~\texttt{v4.36.0} and Mathlib~\texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842} (\texttt{Challenge.lean}: 105 lines / 4.8~KiB with 30 deliberate \texttt{sorry} placeholders). Verification is reproduced via \texttt{lake exe cache get}, \texttt{lake build}, \texttt{lake comparator --config comparator.json}, and \texttt{python3 -B deliverable/verify\_v1.py} (checking all 25 exact rational certificates and rejecting 435/435 mutations).
+
+\begin{thebibliography}{3}
+\bibitem{DGS}
+P.~Delsarte, J.-M.~Goethals, and J.~J.~Seidel, \emph{Spherical codes and designs}, Geom.\ Dedicata \textbf{6} (1977), 363--388.
+
+\bibitem{OdlyzkoSloane}
+A.~M.~Odlyzko and N.~J.~A.~Sloane, \emph{New bounds on the number of unit spheres that can touch a unit sphere in $n$ dimensions}, J.\ Combin.\ Theory Ser.\ A \textbf{26} (1979), 210--214.
+
+\bibitem{BachocVallentin}
+C.~Bachoc and F.~Vallentin, \emph{New upper bounds for kissing numbers from semidefinite programming}, J.\ Amer.\ Math.\ Soc.\ \textbf{21} (2008), 909--924, arXiv:math/0608426.
+\end{thebibliography}
+
+\end{document}
